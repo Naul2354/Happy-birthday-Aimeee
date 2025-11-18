@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story Together ✨</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Header Section */
+        .story-header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .story-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            background: linear-gradient(45deg, #ff6b9d, #c06c84, #f67280, #ffa8b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInDown 2s ease;
+        }
+
+        .story-header p {
+            font-size: 1.5rem;
+            color: #ffa8b8;
+            margin-bottom: 3rem;
+            animation: fadeIn 2s ease 0.5s both;
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            color: #ff6b9d;
+        }
+
+        /* Chapter Container */
+        .chapters-container {
+            position: relative;
+            z-index: 1;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #ff6b9d, #c06c84, #f67280);
+            border-radius: 2px;
+        }
+
+        /* Chapter */
+        .chapter {
+            position: relative;
+            margin: 4rem 0;
+            opacity: 1;
+        }
+
+        .chapter-content {
+            width: 45%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid rgba(255, 107, 157, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .chapter-content:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 107, 157, 0.6);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+        }
+
+        .chapter:nth-child(odd) .chapter-content {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .chapter:nth-child(even) .chapter-content {
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        .chapter-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b9d, #c06c84);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 4px solid #1a1a2e;
+            z-index: 2;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #ffa8b8;
+            margin-bottom: 1rem;
+        }
+
+        .chapter-date {
+            font-size: 0.9rem;
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .chapter-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e8e8e8;
+        }
+
+        .chapter-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .chapter-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .story-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .story-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Final Section */
+        .final-story {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(192, 108, 132, 0.1));
+            backdrop-filter: blur(10px);
+        }
+
+        .final-story h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff6b9d;
+            margin-bottom: 2rem;
+            animation: heartbeat 2s infinite;
+        }
+
+        .final-story p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            line-height: 2;
+            margin-bottom: 2rem;
+            color: #ffa8b8;
+        }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ff6b9d;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 1.2rem;
+            max-width: 700px;
+        }
+
+        .home-button {
+            margin-top: 3rem;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #ff6b9d, #c06c84);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .home-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .story-header h1 {
+                font-size: 3rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .chapter-content {
+                width: 100%;
+                margin-left: 60px !important;
+            }
+
+            .chapter-number {
+                left: 30px;
+            }
+
+            .chapter-title {
+                font-size: 1.5rem;
+            }
+
+            .final-story h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Header -->
+    <section class="story-header">
+        <h1>Our Story Together</h1>
+        <p>A Journey of Love, Laughter & Beautiful Moments ✨</p>
+        <div class="scroll-indicator">⬇</div>
+    </section>
+
+    <!-- Timeline Chapters -->
+    <div class="chapters-container">
+        <div class="timeline">
+            <!-- Chapter 1 -->
+            <div class="chapter" data-chapter="1">
+                <div class="chapter-number">01</div>
+                <div class="chapter-content">
+                    <span class="chapter-emoji">🍜</span>
+                    <h3 class="chapter-title">Fuji  Kitchen</h3>
+                    <p class="chapter-date">Our First Food Journey Together</p>
+                    <div class="chapter-images">
+                        <img src="./ramen.jpg" alt="Ramen Memory 1" class="story-img">
+                        <img src="./ramen2.jpg" alt="Ramen Memory 2" class="story-img">
+                    </div>
+                    <p class="chapter-text">
+                        Nhớ ngày tui với pà đến ăn quán mì và cơm 🍜 ở Phú Nhuận tên là Fuji Kitchen 🏮 ?
+                        Pà giới thiệu tui món mì ở đây rất ngon và nên ăn thử 😊, lần đầu tui chỉ ăn cơm bò 🍚, lần thứ sau ghé lại tui đã ăn thử mì bò 🍜 và thêm topping trứng 🥚,
+                        nó ngon vãi luôn á pà ơi !! 😋🤤 Cảm ơn bà đã share cho tui quán ngon như vậy hehehe 💕.
+
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="chapter" data-chapter="2">
+                <div class="chapter-number">02</div>
+                <div class="chapter-content">
+                    <span class="chapter-emoji">🍝</span>
+                    <h3 class="chapter-title">Serotonin Fastfood</h3>
+                    <p class="chapter-date">Our Favorite Hangout Spot</p>
+                    <div class="chapter-images">
+                        <img src="./sero1.jpg" alt="Ramen Memory 1" class="story-img">
+                        <img src="./sero2.jpg" alt="Ramen Memory 2" class="story-img">
+                    </div>
+                    <p class="chapter-text">
+                        Một kỷ niệm khác đó là đến ăn quán local 🏪 ở CMT8 và pà dặn tui 1 câu tui còn nhớ tới giờ 💭 : "Mốt chia tay đừng giới thiệu con nào ăn quán này nha pà ! 😤".
+                        Và quán này ăn gất ngon 😋, tui gất tâm đắc món ăn ở quán này như mì ý sốt phô mai 🍝 hay là gà sốt kem hành 🍗, món nào cũng ngon hết trơn á pà 🤤. Có dịp tui với bà ghé lại đây ăn tiếp nha 💕.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div class="chapter" data-chapter="3">
+                <div class="chapter-number">03</div>
+                <div class="chapter-content">
+                    <span class="chapter-emoji">🍣</span>
+                    <h3 class="chapter-title">Sinh nhật Thành Luân ở Isushi</h3>
+                    <p class="chapter-date">Sinh nhật tuyệt dời cùng pà 💗 </p>
+                    <div class="chapter-images">
+                        <img src="./isu1.jpg" alt="Ramen Memory 1" class="story-img">
+                        <img src="./isu2.jpg" alt="Ramen Memory 2" class="story-img">
+                    </div>
+                    <p class="chapter-text">
+                        Kỷ niệm này là đi ăn sinh nhật 🎂 của tui và ăn mừng tháng lương đầu tiên 💰 của tui ở Isushi Phan Xích Long 🍣,
+                        tui thấy rất zui vì pà được ăn ngon và tui ăn cũng ngon nữa 😋. Cảm ơn về món quà 🎁 pà tặng,
+                        áo ngầu 👕 ai cũng khen, dây chuyền ⛓️ quá chất chơi người dơi 🦇, cả tấm bùa 🧿 mạnh mẽ, lá thư tay ✉️ và bài thơ 📝 ý nghĩa pà viết tặng tui.
+                        Cảm ơn pà nhìu nhaaaaa 💗 .
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div class="chapter" data-chapter="4">
+                <div class="chapter-number">04</div>
+                <div class="chapter-content">
+                    <span class="chapter-emoji">🏠</span>
+                    <h3 class="chapter-title">Lần đầu đi Qhome</h3>
+                    <p class="chapter-date">Kỷ niệm lần đầu đi Qhome ở Quận 10 </p>
+                    <div class="chapter-images">
+                        <img src="./qhome1.jpg" alt="Ramen Memory 1" class="story-img">
+                        <img src="./qhome2.jpg" alt="Ramen Memory 2" class="story-img">
+                    </div>
+                    <p class="chapter-text">
+                        Kỷ niệm này là lần đầu đi Qhome ở Quận 10 nè 🏠, lúc đó tui lén đi qua đêm và cũng hông biết đường nên đã book grab 🚗 qua đó với bà í. Một kỷ niệm đẹp mà tui còn nhớ tới giờ 💭, coi netflix 📺 uống soju 🍶 ăn snack 🍿,
+                        rùi sáng đó thì tui với bà làm mì gói 🍜 ăn chung. Kết thúc 1 cuối tuần bên nhau zui zẻ đó pà 💕. Cảm ơn pà nhìu nhaaaaa 🥰. Luv zu 💗.
+
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chapter 5 -->
+            <div class="chapter" data-chapter="5">
+                <div class="chapter-number">05</div>
+                <div class="chapter-content">
+                    <span class="chapter-emoji">🎬</span>
+                    <h3 class="chapter-title">Lần thứ n+1 đi Qhome</h3>
+                    <p class="chapter-date">Nhưng là ở Thích Quãng Đức Phú Nhuận hehehe</p>
+                    <div class="chapter-images">
+                        <img src="./qhome3.jpg" alt="Ramen Memory 1" class="story-img">
+                        <img src="./qhome4.jpg" alt="Ramen Memory 2" class="story-img">
+                    </div>
+                    <p class="chapter-text">
+                        Kỷ niệm này là đi Qhome ở Phú Nhuận nè 🏠, lúc này thì tui thoải mái tự do hơn rùi 😌, không phải sợ gì nữa hết. Nhớ lần này tui với bà coi phim Khi cuộc đời cho bạn quả quýt 🍋 tập cuối 📺, bà khóc quá trời quá đất 😭 vì kết phim khá buồn nhưng cũng thực tế 💔,
+                        bà cũng tâm sự với tui rất nhiều về gia đình 💬. Cảm ơn bà đã mở lòng 💗 và chia sẻ cho tui những tâm sự đó 🤗.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chapter 6 -->
+            <div class="chapter" data-chapter="6">
+                <div class="chapter-number">06</div>
+                <div class="chapter-content">
+                    <span class="chapter-emoji">🎉</span>
+                    <h3 class="chapter-title">Ngày 29 tháng 01  - Ngày siêu đặc biệt </h3>
+                    <p class="chapter-date">Chúc mừng sinh nhật Aimeeeeeeee!</p>
+                    <p class="chapter-text">
+                        Và giờ chúng ta ở đây, chúc mừng sinh nhật pà iuuu ! Tất cả những kỷ niệm, tất cả những khoảnh khắc này - tất cả chỉ là
+                        khởi đầu của tui với pà. Tui rất zui vì những buổi hẹn hò ăn mì ở Fuji Kitchen, Mì ý ở Serotonin hay Hẻm Spagetti hay là những cuối tuần bên nhau ở Qhome. Và những trận gem valorant hay là aram gất zui và hài , cả những đêm nói chuyện discord đến khuya . Trong ngày đặc biệt này, tui muốn cho pà biết rằng pà có ý nghĩa như thế nào đối với tui.
+                        Chúc pà có 1 ngày sinh nhật thật nhiều niềm zui và nhiều điều trọn vẹn , có nhiều sự may mắn hơn trong năm mới và tuổi mới sẽ có những điều mới , thêm nhiều kỷ niệm vui hơn khi ở bên tui .
+                        Chúc Sóc nâu 1 ngày sanh thần thật nhiều bất ngờ nhiều niềm vuiiiii hơn nữa nhaaaa . Happy Birthdayyy Gwenchana aka Aichann aka Sóc Nâu aka Best KJ aka Proplayer Aram ! 🎉
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Message -->
+    <section class="final-story">
+        <h2>Happy Birthday, Aimee! 🎉</h2>
+        <p>
+            Pà là ánh sáng sáng nhất trong cuộc đời tui. Tình cảm của tui dành cho pà thật ý nghĩa,
+            và tui thật may mắn khi có được người con gái tuyệt vời như pà.
+        </p>
+        <div class="quote-box">
+            "You are my today and all of my tomorrows."
+            <br><br>
+            Pà không chỉ là người yêu của tui - pà còn là người bạn thân nhất, là gia đình của tui. 💖
+        </div>
+        <p>
+            Chúc sinh nhật pà tràn ngập niềm vui, hạnh phúc như những gì pà mang đến cho tui mỗi ngày.
+            Hãy tiếp tục tỏa sáng, tiếp tục mỉm cười, và tiếp tục là chính mình - người con gái tuyệt vời mà tui yêu!
+        </p>
+        <p style="font-size: 2rem; margin-top: 2rem;">
+            Chúc mừng năm tuổi mới của pà! Nhiều niềm vui và hạnh phúc hơn nữa nhé! 🥂✨
+        </p>
+        <a href="index.html" class="home-button">Quay lại trang đầu 🔄</a>
+    </section>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Register ScrollTrigger plugin
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animate chapters on scroll
+        gsap.utils.toArray('.chapter').forEach((chapter, index) => {
+            const isEven = index % 2 === 0;
+
+            gsap.from(chapter, {
+                scrollTrigger: {
+                    trigger: chapter,
+                    start: 'top 80%',
+                    end: 'top 50%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                x: isEven ? -100 : 100,
+                duration: 1,
+                ease: 'power2.out'
+            });
+        });
+
+        // Animate final section
+        gsap.from('.final-story h2, .final-story p, .quote-box, .home-button', {
+            scrollTrigger: {
+                trigger: '.final-story',
+                start: 'top 80%',
+            },
+            opacity: 0,
+            y: 50,
+            stagger: 0.2,
+            duration: 1,
+            ease: 'power2.out'
+        });
+
+        // Smooth scroll for indicator
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
